@@ -8,8 +8,8 @@ import Chart from 'primevue/chart'
 const props = defineProps<{
   title: string
   pointsCount: number
-  chartData: unknown
-  chartOptions: unknown
+  chartData: Record<string, unknown>
+  chartOptions: Record<string, unknown>
 }>()
 
 const emit = defineEmits<{
