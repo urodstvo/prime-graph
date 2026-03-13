@@ -23,13 +23,13 @@ const json = (data: unknown, status = 200, headers: HeadersInit = {}) =>
     headers: { 'Content-Type': 'application/json', ...headers },
   })
 
-const ALLOWED_ORIGINS = ['https://urodstvo.github.io']
+const ALLOWED_ORIGINS = ['https://urodstvo.github.io', "http://localhost:5173", "http://127.0.0.1:5173"]
 
 const withCors = (request: Request, env: Env) => {
   const origins = ALLOWED_ORIGINS
   const origin = request.headers.get('Origin') || ''
   const headers: Record<string, string> = {
-    'Access-Control-Allow-Methods': 'GET, PUT, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, PUT, DELETE, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
   }
 
@@ -99,6 +99,11 @@ export default {
         payload.id = id
         if (!payload.updatedAt) payload.updatedAt = new Date().toISOString()
         await env.GRAPHS.put(id, JSON.stringify(payload))
+        return json({ status: 'ok' }, 200, corsHeaders)
+      }
+
+      if (request.method === 'DELETE') {
+        await env.GRAPHS.delete(id)
         return json({ status: 'ok' }, 200, corsHeaders)
       }
 
