@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prime Graph</title>
+    <script>
+      (function () {
+        var base = '/prime-graph'
+        var path = location.pathname.startsWith(base) ? location.pathname.slice(base.length) : location.pathname
+        var redirect = base + path + location.search + location.hash
+        sessionStorage.setItem('redirect', redirect)
+        location.replace(base + '/')
+      })()
+    </script>
+  </head>
+  <body></body>
+</html>
