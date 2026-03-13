@@ -1,0 +1,11 @@
+name = "prime-graph-proxy"
+main = "src/index.ts"
+compatibility_date = "2025-02-01"
+account_id = "8363dc5e77699345957ece4915adab73"
+
+kv_namespaces = [
+  { binding = "GRAPHS", id = "55d411fc0a4641b9a2f46ea66cccebe8" }
+]
+
+[vars]
+ALLOWED_ORIGINS = "*"
