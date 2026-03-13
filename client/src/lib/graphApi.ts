@@ -1,4 +1,4 @@
-export type GraphPoint = { x: number; y: number }
+﻿export type GraphPoint = { x: number; y: number }
 
 export type GraphPayload = {
   id: string
@@ -71,3 +71,19 @@ export const saveGraphById = async (payload: GraphPayload) => {
 
   if (!response.ok) throw new Error('Не удалось сохранить график')
 }
+
+export const deleteGraphById = async (id: string) => {
+  if (!API_BASE) {
+    const graphs = loadLocalGraphs()
+    delete graphs[id]
+    saveLocalGraphs(graphs)
+    return
+  }
+
+  const response = await fetch(`${API_BASE}/graphs/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+  })
+
+  if (!response.ok) throw new Error('Не удалось снять публикацию')
+}
+

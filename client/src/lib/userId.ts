@@ -1,4 +1,4 @@
-const USER_ID_KEY = 'primegraph_user_id'
+﻿const USER_ID_KEY = 'primegraph_user_id'
 
 export const getOrCreateUserId = () => {
   const existing = localStorage.getItem(USER_ID_KEY)
@@ -12,3 +12,4 @@ export const getOrCreateUserId = () => {
   localStorage.setItem(USER_ID_KEY, generated)
   return generated
 }
+
