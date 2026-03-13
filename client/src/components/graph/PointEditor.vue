@@ -45,11 +45,11 @@ const updatePointValue = (index: number, field: 'x' | 'y', value: number | null)
     <div class="point-form">
       <div class="field">
         <label>X</label>
-        <InputNumber v-model="newPointX" :min="-999" :max="999" :step="1" showButtons />
+        <InputNumber v-model="newPointX" :step="1" showButtons />
       </div>
       <div class="field">
         <label>Y</label>
-        <InputNumber v-model="newPointY" :min="-999" :max="999" :step="1" showButtons />
+        <InputNumber v-model="newPointY" :step="1" showButtons />
       </div>
       <Button label="Добавить точку" icon="pi pi-plus" @click="addPoint" />
     </div>
@@ -68,8 +68,6 @@ const updatePointValue = (index: number, field: 'x' | 'y', value: number | null)
               <InputNumber
                 :model-value="data.x"
                 :step="1"
-                :min="-999"
-                :max="999"
                 @update:model-value="(value) => updatePointValue(index, 'x', value)"
               />
             </template>
@@ -79,8 +77,6 @@ const updatePointValue = (index: number, field: 'x' | 'y', value: number | null)
               <InputNumber
                 :model-value="data.y"
                 :step="1"
-                :min="-999"
-                :max="999"
                 @update:model-value="(value) => updatePointValue(index, 'y', value)"
               />
             </template>
